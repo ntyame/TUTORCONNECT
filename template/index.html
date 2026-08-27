@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TutorConnect | Find your tutor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+</head>
+
+<body>
+    <header class="topbar"><a class="brand" href="/"><span>TC</span>TutorConnect</a>
+        <nav><a href="/tutors" data-i18n="Find tutors">Find tutors</a><a href="/resources" data-i18n="Subjects & Exams">Subjects & Exams</a>{% if session.user %}<span>{{ session.user.name }}</span><a href="/logout" data-i18n="Log out">Log out</a>{% else %}<a href="/login" data-i18n="Log in">Log in</a><a class="nav-cta" href="/register/student" data-i18n="Join">Join</a>{% endif %}</nav><button class="menu-toggle" aria-label="Open menu">Menu</button>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">LOCAL LEARNING, MADE PERSONAL</p>
+                <h1>The right tutor can change everything.</h1>
+                <p class="lede">Meet trusted tutors in your neighbourhood, chosen around your subject, level and
+                    learning goals.</p>
+                <form class="search-panel" action="/tutors" method="get"><label>What do you want to learn?<select
+                            name="subject">
+                            <option value="">Any subject</option>
+                            <option>Mathematics</option>
+                            <option>Physics</option>
+                            <option>English</option>
+                            <option>Chemistry</option>
+                        </select></label><label>Level<select name="level">
+                            <option value="">Any level</option>
+                            <option>O Level</option>
+                            <option>A Level</option>
+                            <option>University</option>
+                        </select></label><label>Neighbourhood<input name="location"
+                            placeholder="e.g. Avondale"></label><button type="submit">Find my tutor
+                        <span>→</span></button></form>
+            </div>
+            <div class="hero-art">
+                <div class="quote">“I finally stopped dreading maths.”<small>— Tadiwa, student</small></div>
+                <div class="art-stamp">4.9 <span>★</span><small>average tutor rating</small></div>
+            </div>
+        </section>
+        <section class="trust-strip"><strong>Built on trust</strong><span>✓ Vetted local tutors</span><span>✓ Honest
+                student ratings</span><span>✓ Flexible, simple booking</span></section>
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">A GREAT PLACE TO START</p>
+                    <h2>Popular near you</h2>
+                </div><a class="text-link" href="/tutors">View all tutors →</a>
+            </div>
+            <div class="tutor-grid">{% for tutor in tutors %}<article class="tutor-card">
+                    <div class="avatar">{{ tutor.name[0] }}</div>
+                    <div class="card-top">
+                        <div>
+                            <h3>{{ tutor.name }}</h3>
+                            <p>{{ tutor.subject }} · {{ tutor.level }}</p>
+                        </div><span class="verified">✓ Verified</span>
+                    </div>
+                    <p class="bio">{{ tutor.bio }}</p>
+                    <div class="meta"><span>★ {{ tutor.rating }} ({{ tutor.reviews }})</span><span>{{ tutor.location
+                            }}</span></div><a class="card-action" href="{{ url_for('book', tutor_id=tutor.id) }}">View
+                        profile <span>→</span></a>
+                </article>{% endfor %}</div>
+        </section>
+        <section class="steps section">
+            <div>
+                <p class="eyebrow">HOW IT WORKS</p>
+                <h2>Learning that fits real life.</h2>
+            </div>
+            <div class="step-list">
+                <div><b>01</b>
+                    <h3>Tell us what you need</h3>
+                    <p>Search by subject, level and location.</p>
+                </div>
+                <div><b>02</b>
+                    <h3>Meet your match</h3>
+                    <p>Compare experience, ratings and rates.</p>
+                </div>
+                <div><b>03</b>
+                    <h3>Book with confidence</h3>
+                    <p>Send a request and start learning.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer><span>© 2026 TutorConnect</span><span>Learn locally. Grow confidently.</span></footer>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>

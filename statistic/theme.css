@@ -1,0 +1,165 @@
+:root {
+    --ink: #17324d;
+    --muted: #657b8d;
+    --cream: #edf6fa;
+    --paper: #ffffff;
+    --green: #147d91;
+    --lime: #55b8c6;
+    --line: #d4e6ed;
+    --shadow: rgba(31, 41, 51, .12);
+}
+
+html[data-theme="night"] {
+    --ink: #eff3fb;
+    --muted: #b4bfd2;
+    --cream: #121b2d;
+    --paper: #1b2940;
+    --green: #88a8d4;
+    --lime: #e4bb63;
+    --line: #354762;
+    --shadow: rgba(0, 0, 0, .28);
+}
+
+html[data-theme="night"] body,
+html[data-theme="night"] .topbar,
+html[data-theme="night"] footer {
+    background: var(--cream);
+    color: var(--ink);
+}
+
+html[data-theme="night"] .topbar,
+html[data-theme="night"] footer,
+html[data-theme="night"] .welcome-content,
+html[data-theme="night"] .tutor-card,
+html[data-theme="night"] .form-card,
+html[data-theme="night"] .resource-card,
+html[data-theme="night"] .exam-card {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+html[data-theme="night"] input,
+html[data-theme="night"] select,
+html[data-theme="night"] textarea {
+    background: #16243a;
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html[data-theme="night"] .hero {
+    background: #1b2940;
+}
+
+html[data-theme="night"] .hero-art {
+    background: #263d5e;
+}
+
+html[data-theme="night"] .search-panel {
+    box-shadow: 0 12px 25px var(--shadow);
+}
+
+.site-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 18px;
+}
+
+.site-tools button,
+.site-tools select {
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: .78rem;
+}
+
+.site-tools button {
+    cursor: pointer;
+}
+
+.site-tools button:hover {
+    background: var(--green);
+    color: var(--paper);
+}
+
+@media (max-width: 760px) {
+    .site-tools {
+        margin-left: 0;
+        margin-top: 12px;
+    }
+
+    .topbar:not(:has(.menu-toggle)) {
+        height: auto;
+        min-height: 68px;
+        flex-wrap: wrap;
+        row-gap: 10px;
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+
+    .topbar:not(:has(.menu-toggle)) nav {
+        width: 100%;
+        min-width: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 16px;
+    }
+
+    .topbar:not(:has(.menu-toggle)) .site-tools {
+        margin-top: 0;
+    }
+}
+
+.hero {
+    background: #dff1f5;
+}
+
+.auth-page {
+    width: 100%;
+    min-height: calc(100vh - 150px);
+    display: grid;
+    place-items: center;
+    padding: clamp(36px, 7vw, 72px) 24px;
+}
+
+.auth-page .form-card {
+    width: min(100%, 570px);
+    margin: 0 auto;
+}
+
+.welcome-page {
+    background: linear-gradient(135deg, var(--green), #16506f);
+}
+
+.reg-card.student .icon {
+    color: #378eb3;
+}
+
+.reg-card.lecturer .icon {
+    color: #3aa9a1;
+}
+
+.reg-button,
+button {
+    background: var(--green);
+}
+
+.reg-button:hover,
+button:hover {
+    background: #0e5d70;
+}
+
+.verified {
+    color: var(--green);
+}
+
+.whatsapp-button {
+    background: #25a87d;
+}
+
+.whatsapp-button:hover {
+    background: #1d8968;
+}

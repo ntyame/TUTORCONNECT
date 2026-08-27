@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin dashboard | TutorConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+</head>
+
+<body>
+    <header class="topbar"><a class="brand" href="/"><span>TC</span>TutorConnect</a>
+        <nav><a href="/tutors">Find tutors</a><a href="/logout">Log out</a></nav>
+    </header>
+    <main class="directory">
+        <div class="directory-head">
+            <div>
+                <p class="eyebrow">CONTROL CENTER</p>
+                <h1>Admin dashboard.</h1>
+                <p class="lede">Review tutors, monitor bookings, and manage trust.</p>
+            </div>
+        </div>
+        <div class="tutor-grid">
+            <article class="tutor-card">
+                <h2>{{ stats.users }}</h2>
+                <p>Users</p>
+            </article>
+            <article class="tutor-card">
+                <h2>{{ stats.tutors }}</h2>
+                <p>Tutor profiles</p>
+            </article>
+            <article class="tutor-card">
+                <h2>{{ stats.bookings }}</h2>
+                <p>Bookings</p>
+            </article>
+            <article class="tutor-card">
+                <h2>{{ stats.revenue }} FCFA</h2>
+                <p>Completed revenue</p>
+            </article>
+        </div>
+        <section class="section">
+            <h2>Tutor approvals</h2>
+            <div class="tutor-grid">{% for tutor in tutors %}<article class="tutor-card">
+                    <div class="card-top">
+                        <div>
+                            <h3>{{ tutor.name }}</h3>
+                            <p>{{ tutor.subject }} · {{ tutor.level }}</p>
+                        </div><span class="verified">{% if tutor.verified %}Approved{% else %}Pending{% endif %}</span>
+                    </div>
+                    <p>{{ tutor.location }} · {{ tutor.languages }}</p>
+                    <p>Verification: {% if tutor.id_photo %}ID uploaded{% else %}ID missing{% endif %}, {% if tutor.phone_verified
+                        %}phone verified{% else %}phone unverified{% endif %}</p>
+                    <div class="card-bottom">
+                        <form method="post"
+                            action="{{ url_for('moderate_tutor', tutor_id=tutor.id, action='approve') }}"><button
+                                type="submit">Approve</button></form>
+                        <form method="post"
+                            action="{{ url_for('moderate_tutor', tutor_id=tutor.id, action='reject') }}"><button
+                                type="submit">Reject</button></form>
+                    </div>
+                </article>{% else %}<p>No tutor submissions.</p>{% endfor %}</div>
+        </section>
+        <section class="section">
+            <h2>Bookings</h2>{% for booking in bookings %}<article class="tutor-card">
+                <div class="card-top"><strong>{{ booking.tutor_name }}</strong><span>{{ booking.status }}</span></div>
+                <p>{{ booking.student_name }} · {{ booking.booking_date }} {{ booking.start_time }}</p>
+                <div class="card-bottom">
+                    <form method="post"
+                        action="{{ url_for('update_booking', booking_id=booking.id, action='confirmed') }}"><button
+                            type="submit">Confirm</button></form>
+                    <form method="post"
+                        action="{{ url_for('update_booking', booking_id=booking.id, action='completed') }}"><button
+                            type="submit">Complete</button></form>
+                    <form method="post"
+                        action="{{ url_for('update_booking', booking_id=booking.id, action='declined') }}"><button
+                            type="submit">Decline</button></form>
+                </div>
+            </article>{% else %}<p>No bookings yet.</p>{% endfor %}
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>

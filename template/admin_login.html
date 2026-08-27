@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin login | TutorConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+</head>
+
+<body>
+    <main class="auth-page">
+        <form class="form-card" method="post">
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h1>Admin sign in.</h1>{% with messages = get_flashed_messages() %}{% if messages %}<div class="notice">{{
+                messages[0] }}</div>{% endif %}{% endwith %}<label>Email address<input name="email" type="email"
+                    required></label><label>Password<input name="password" type="password" required></label><button
+                type="submit">Open dashboard <span>→</span></button>
+            <p class="form-note">Development default: admin@tutorconnect.local / admin12345</p>
+        </form>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>

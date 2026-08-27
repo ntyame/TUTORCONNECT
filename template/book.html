@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book {{ tutor.name }} | TutorConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+</head>
+
+<body>
+    <header class="topbar"><a class="brand" href="/"><span>TC</span>TutorConnect</a>
+        <nav><a href="/tutors">Find tutors</a><a href="/register/student" data-i18n="Create account">Create account</a><a href="/register">Teach with us</a></nav>
+    </header>
+    <main class="booking-page"><a class="back-link" href="/tutors">← <span data-i18n="Back to tutors">Back to tutors</span></a>
+        <div class="booking-layout">
+            <section class="profile-panel">
+                <div class="avatar large">{{ tutor.name[0] }}</div>
+                <p class="eyebrow" data-i18n="VERIFIED TUTOR">VERIFIED TUTOR</p>
+                <h1>{{ tutor.name }}</h1>
+                <p class="profile-subject">{{ tutor.subject }} · {{ tutor.level }}</p>
+                <p>{{ tutor.bio }}</p>
+                <div class="meta"><span>★ {{ tutor.rating }} ({{ tutor.reviews }})</span><span>{{ tutor.location
+                        }}</span></div><strong class="rate">{{ tutor.rate }} FCFA<small>/hour</small></strong>
+            </section>
+            <form class="form-card" method="post">
+                <h2 data-i18n="Request a session">Request a session</h2>{% with messages = get_flashed_messages() %}{% if messages %}<div
+                    class="notice">{{ messages[0] }}</div>{% endif %}{% endwith %}<label><span data-i18n="Your name">Your name</span><input
+                        name="student_name" required></label><label><span data-i18n="Email address">Email address</span><input name="student_email"
+                        type="email" required></label><label><span data-i18n="Preferred date">Preferred date</span><input name="booking_date" type="date"
+                        min="{{ today }}" required></label><label>Start time{% if slots %}<select name="start_time" required><option value="">Choose a slot</option>{% for slot in slots %}<option value="{{ slot.start_time }}">{{ slot.slot_date }} · {{ slot.start_time }}-{{ slot.end_time }}</option>{% endfor %}</select>{% else %}<input name="start_time" type="time" required>{% endif %}</label><label><span data-i18n="What would you like help with?">What would you like help with?</span><textarea name="note"
+                        rows="4" data-i18n="Tell the tutor a little about your goals..." placeholder="Tell the tutor a little about your goals..."></textarea></label><button
+                    type="submit"><span data-i18n="Send booking request">Send booking request</span> <span>→</span></button>
+                <p class="form-note" data-i18n="No payment is taken until your tutor confirms.">No payment is taken until your tutor confirms.</p>
+            </form>
+            <div class="whatsapp-section">
+                <p data-i18n="Prefer WhatsApp?">Prefer WhatsApp?</p>
+                <a class="text-link" href="{{ url_for('messages', tutor_id=tutor.id) }}">Message tutor in-app</a>
+                <a class="whatsapp-button" href="{{ whatsapp_url }}" target="_blank">💬 <span data-i18n="Chat on WhatsApp">Chat on WhatsApp</span></a>
+            </div>
+        </div>
+    </main>
+    <footer><span>© 2026 TutorConnect</span><span>Learn locally. Grow confidently.</span></footer>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>

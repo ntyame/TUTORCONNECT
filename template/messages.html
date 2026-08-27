@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Message {{ tutor.name }} | TutorConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+</head>
+
+<body>
+    <header class="topbar"><a class="brand" href="/"><span>TC</span>TutorConnect</a>
+        <nav><a href="/tutors">Find tutors</a><a href="/logout">Log out</a></nav>
+    </header>
+    <main class="auth-page">
+        <div class="form-card">
+            <p class="eyebrow">DIRECT MESSAGE</p>
+            <h1>Chat with {{ tutor.name }}.</h1>
+            <div class="section">{% for message in messages %}<p><strong>{{ message.sender_email }}</strong>: {{
+                    message.body }}</p>{% else %}<p>No messages yet.</p>{% endfor %}</div>
+            <form method="post"><label>Your message<textarea name="body" rows="4" required
+                        placeholder="Ask about the lesson before booking."></textarea></label><button type="submit">Send
+                    message <span>→</span></button></form>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>

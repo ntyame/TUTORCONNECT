@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Find tutors | TutorConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static',filename='theme.css') }}">
+</head>
+
+<body>
+    <header class="topbar"><a class="brand" href="/"><span>TC</span>TutorConnect</a>
+        <nav><a href="/tutors">Find tutors</a><a href="/register/student" data-i18n="Create account">Create account</a><a href="/register">Teach with us</a>{% if session.user %}<a href="/logout">Log out</a>{% else %}<a href="/login">Log in</a>{% endif %}</nav><button class="menu-toggle"
+            aria-label="Open menu">Menu</button>
+    </header>
+    <main class="directory">
+        <div class="directory-head">
+            <div>
+                <p class="eyebrow">THE TUTOR DIRECTORY</p>
+                <h1>Find your person.</h1>
+                <p class="lede">Vetted tutors, close to home and ready to help.</p>
+            </div><a class="outline-button" href="/register">Become a tutor</a>
+        </div>
+        <form class="filter-bar" method="get"><input name="subject" value="{{ filters.subject }}"
+                placeholder="Subject"><select name="level">
+                <option value="">All levels</option>
+                <option {% if filters.level=='O Level' %}selected{% endif %}>O Level</option>
+                <option {% if filters.level=='A Level' %}selected{% endif %}>A Level</option>
+                <option {% if filters.level=='University' %}selected{% endif %}>University</option>
+            </select><input name="location" value="{{ filters.location }}" placeholder="Neighbourhood"><input name="max_price" type="number" min="0" value="{{ filters.max_price }}" placeholder="Max price"><select name="min_rating"><option value="">Any rating</option><option value="4">4+ stars</option><option value="4.5">4.5+ stars</option></select><button
+                type="submit">Search tutors</button></form>
+        <p class="results-count">{{ tutors|length }} tutors available</p>
+        <div class="tutor-grid">{% for tutor in tutors %}<article class="tutor-card">
+                <div class="avatar">{{ tutor.name[0] }}</div>
+                <div class="card-top">
+                    <div>
+                        <h2>{{ tutor.name }}</h2>
+                        <p>{{ tutor.subject }} · {{ tutor.level }}</p>
+                    </div><span class="verified">✓ Verified</span>
+                </div>
+                <p class="bio">{{ tutor.bio }}</p>
+                <div class="meta"><span>★ {{ tutor.rating }} <small>({{ tutor.reviews }} reviews)</small></span><span>{{
+                        tutor.location }}</span></div>
+                <div class="card-bottom"><strong>{{ tutor.rate }} FCFA<small>/hour</small></strong><a class="card-action"
+                        href="{{ url_for('book', tutor_id=tutor.id) }}">Book a session <span>→</span></a></div>
+            </article>{% else %}<div class="empty">
+                <h2>No tutors found</h2>
+                <p>Try a wider search or another neighbourhood.</p><a class="text-link" href="/tutors">Clear filters
+                    →</a>
+            </div>{% endfor %}</div>
+    </main>
+    <footer><span>© 2026 TutorConnect</span><span>Learn locally. Grow confidently.</span></footer>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>

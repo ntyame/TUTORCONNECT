@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome to TutorConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='welcome.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+</head>
+
+<body>
+    <main class="welcome-page">
+        <div class="welcome-container">
+            <div class="welcome-header">
+                <div class="brand-large"><span>TC</span></div>
+                <h1>TutorConnect</h1>
+                <p class="tagline">Learn locally. Grow confidently.</p>
+            </div>
+
+            <div class="welcome-content">
+                <h2 data-i18n="Welcome to TutorConnect">Welcome to TutorConnect</h2>
+                <p class="welcome-subtitle" data-i18n="What brings you here today?">What brings you here today?</p>
+
+                <div class="registration-options">
+                    <a href="/register/student" class="reg-card student">
+                        <div class="icon">👨‍🎓</div>
+                        <h3 data-i18n="Student">Student</h3>
+                        <p>Looking for a tutor? Browse verified educators in Cameroon by subject, level and
+                            location.</p>
+                        <button class="reg-button" data-i18n="Start as Student">Start as Student</button>
+                    </a>
+
+                    <a href="/register/lecturer" class="reg-card lecturer">
+                        <div class="icon">👨‍🏫</div>
+                        <h3 data-i18n="Lecturer">Lecturer</h3>
+                        <p>Want to teach? Share your expertise with students across Cameroon and grow your
+                            practice.</p>
+                        <button class="reg-button" data-i18n="Register as Lecturer">Register as Lecturer</button>
+                    </a>
+                </div>
+
+                <div class="welcome-footer">
+                    <p><a href="/register/parent" class="text-link">Create a parent account</a> · <a href="/admin/login" class="text-link">Admin</a></p>
+                    <p><span data-i18n="Already have an account?">Already have an account?</span> <a href="/login" class="text-link" data-i18n="Log in">Log in</a></p>
+                    <p>or <a href="/tutors" class="text-link">browse tutors</a> without registering</p>
+                </div>
+            </div>
+
+            <div class="welcome-features">
+                <div class="feature">
+                    <span class="feature-icon">✓</span>
+                    <p>Vetted educators</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">⭐</span>
+                    <p>Honest ratings</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">📍</span>
+                    <p>Local matches</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>

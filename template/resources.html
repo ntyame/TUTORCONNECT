@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cameroon subjects and exams | TutorConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+</head>
+
+<body>
+    <header class="topbar"><a class="brand" href="/"><span>TC</span>TutorConnect</a>
+        <nav><a href="/tutors">Find tutors</a><a href="/login">Log in</a></nav>
+    </header>
+    <main class="directory">
+        <p class="eyebrow">CAMEROON LEARNING GUIDE</p>
+        <h1>Subjects and exams.</h1>
+        <p class="lede">Explore the subjects taught across Cameroon and plan around major official examinations.</p>
+        <section class="resource-section">
+            <h2>Subjects</h2>
+            <div class="subject-list">{% for subject in subjects %}<span>{{ subject }}</span>{% endfor %}</div>
+        </section>
+        <section class="resource-section">
+            <h2>Official examinations</h2>
+            <div class="exam-grid">{% for exam in exams %}<article class="exam-card">
+                    <p class="eyebrow">{{ exam.level }}</p>
+                    <h3>{{ exam.name }}</h3>
+                    <p>{{ exam.body }}</p><strong>{{ exam.date }}</strong>
+                </article>{% endfor %}</div>
+        </section>
+        <p class="form-note">Dates are planning estimates. Confirm the official timetable with the responsible
+            examination board.</p>
+    </main>
+    <footer><span>© 2026 TutorConnect</span><span>Learn locally. Grow confidently.</span></footer>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>
